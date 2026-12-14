@@ -15,7 +15,7 @@ This repo is a public portfolio built by a Software Factory. Read `GLOSSARY.md` 
 
 Next.js (App Router), TypeScript, Tailwind CSS, Biome (lint + format), pnpm. Hosted on Vercel.
 
-## Review guidelines
+## Code Review Rules
 
 - Check the change against the linked Issue's **Done when** criteria. Missing or extra scope is the most important finding.
 - Flag accessibility problems (missing alt text, colour contrast, keyboard navigation).
