@@ -21,6 +21,7 @@ export type Role = {
 export type Project = {
   name: string;
   description: string;
+  technologies: string;
   image: {
     src: string;
     alt: string;
@@ -114,6 +115,7 @@ export const profile: Profile = {
         name: "Freshcast",
         description:
           "Sales tracking and demand forecasting for small retailers. Vendors log sales in plain language; a hybrid LLM and rule-based parser turns that into data, and a weighted model forecasts what to stock tomorrow.",
+        technologies: "Next.js · PostgreSQL · Claude · AWS",
         image: {
           src: "/projects/freshcast.jpg",
           alt: "Freshcast on two phones: tomorrow's demand forecast and the plain-language sales log",
@@ -129,6 +131,7 @@ export const profile: Profile = {
         name: "Yenesha Travels",
         description:
           "Rebuilt a Sri Lankan travel agency's WordPress site on Next.js and Payload CMS so the owner manages tours, destinations and the gallery without a developer. The build is complete; launch is waiting on the client's content, so the demo shows placeholder copy.",
+        technologies: "Next.js · Payload CMS · PostgreSQL · S3",
         image: {
           src: "/projects/yenesha-travels.jpg",
           alt: "Yenesha Travels homepage hero — 'Time to travel the world.' over a pagoda and Mount Fuji among cherry blossoms",
@@ -141,6 +144,7 @@ export const profile: Profile = {
         name: "Self-Editing Site",
         description:
           "Visitors propose content changes; an AI agent moderates them, writes a patch and opens a real GitHub pull request that deploys in under two minutes. CI checks stop the agent from ever touching application code.",
+        technologies: "Next.js · Claude · Inngest · GitHub API",
         image: {
           src: "/projects/the-page-that-edits-itself.png",
           alt: "Self-Editing Site interface where a visitor proposes a content change",
@@ -162,6 +166,7 @@ export const profile: Profile = {
         name: "Nimbus",
         description:
           "Real-time weather alerts over WebSockets, scoped per city by coordinates so Melbourne AU and Melbourne FL never share a stream. Built test-first, with 289 tests and 9 architecture decision records.",
+        technologies: "React · Socket.IO · Express · PostgreSQL",
         image: {
           src: "/projects/nimbus.png",
           alt: "Nimbus home screen showing Melbourne's current weather beside a live flood-warning alert",

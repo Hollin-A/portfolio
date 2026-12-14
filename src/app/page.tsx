@@ -63,6 +63,7 @@ export default function Home() {
               />
               <h3 className="font-medium">{project.name}</h3>
               <p>{project.description}</p>
+              <p className="text-sm">{project.technologies}</p>
               <ul className="flex gap-4">
                 {project.links.map((link) => (
                   <li key={link.label}>
