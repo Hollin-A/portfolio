@@ -75,7 +75,22 @@ jobs:
                a short summary, and how each "Done when" item is met.
             7. Comment the PR link on the Issue.
 
-            Never merge, never push to `main`, never edit `.github/workflows/`.
+            Never merge, never push to `main`, never edit `.github/workflows/`. Never mention @codex.
+
+      # Codex only reviews when the Owner asks, so this step asks as the Owner.
+      # The token is never given to Claude.
+      - name: Request Codex review
+        env:
+          GH_TOKEN: ${{ secrets.OWNER_REVIEW_TOKEN }}
+          REPO: ${{ github.repository }}
+          BRANCH: agent/issue-${{ github.event.issue.number }}
+        run: |
+          pr=$(gh pr list -R "$REPO" --head "$BRANCH" --state open --json number --jq '.[0].number')
+          if [ -n "$pr" ]; then
+            gh pr comment "$pr" -R "$REPO" --body "@codex review"
+          else
+            echo "No open PR for $BRANCH (the agent may have asked a question instead); not requesting a review."
+          fi
 
   fix-round:
     if: >-
@@ -149,6 +164,22 @@ jobs:
             1. For each finding: fix it if it is valid and within the Issue's scope; otherwise explain why not.
             2. Run `pnpm format`, `pnpm lint`, `pnpm typecheck`, `pnpm build` until they pass.
             3. Commit and push to the same branch.
-            4. Comment on the PR: what you fixed, what you declined and why. End that comment with a new line containing only `@codex review`.
+            4. Comment on the PR: what you fixed, what you declined and why.
 
-            Never merge, never push to `main`, never edit `.github/workflows/`.
+            Never merge, never push to `main`, never edit `.github/workflows/`. Never mention @codex.
+
+      # Ask Codex to review again, as the Owner, but only if this Fix Round pushed something.
+      - if: steps.round.outputs.next != 'stop'
+        name: Request Codex re-review
+        env:
+          GH_TOKEN: ${{ secrets.OWNER_REVIEW_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          REVIEWED_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          head=$(gh pr view "$PR" -R "$REPO" --json headRefOid --jq .headRefOid)
+          if [ "$head" != "$REVIEWED_SHA" ]; then
+            gh pr comment "$PR" -R "$REPO" --body "@codex review"
+          else
+            echo "No new commits in this Fix Round; not requesting a re-review."
+          fi
