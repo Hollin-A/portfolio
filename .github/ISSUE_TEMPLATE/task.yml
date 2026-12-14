@@ -1,0 +1,32 @@
+name: Task
+description: A unit of work the Build Agent can pick up once the Owner labels it `agent:build`.
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What
+      description: The change, in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: The reason for the change. Helps the agent make judgement calls.
+    validations:
+      required: true
+  - type: textarea
+    id: done-when
+    attributes:
+      label: Done when
+      description: Checkable acceptance criteria. This is the spec; the agent builds exactly this.
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Optional. Links, references, attached images.

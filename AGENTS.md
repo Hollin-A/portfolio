@@ -1,0 +1,41 @@
+# Agent rules
+
+This repo is a public portfolio built by a Software Factory. Read `GLOSSARY.md` for the vocabulary and `DESIGN.md` before touching anything visual.
+
+## Working an Issue
+
+- The Issue's **Done when** section is the spec. Build exactly that: no extra features, no drive-by refactors.
+- If the Issue is ambiguous or you would have to guess, stop and ask in an Issue comment instead.
+- One Issue, one branch (`agent/issue-<number>`), one Pull Request. The PR body must contain `Closes #<number>`.
+- Before opening or updating a PR, run `pnpm lint`, `pnpm typecheck` and `pnpm build`, and make them pass. Use `pnpm format` to fix formatting.
+- Never push to `main`, never merge, never change `.github/workflows/` unless the Issue explicitly asks for it.
+- Only the Owner merges.
+
+## Stack
+
+Next.js (App Router), TypeScript, Tailwind CSS, Biome (lint + format), pnpm. Hosted on Vercel.
+
+## Review guidelines
+
+- Check the change against the linked Issue's **Done when** criteria. Missing or extra scope is the most important finding.
+- Flag accessibility problems (missing alt text, colour contrast, keyboard navigation).
+- Flag anything that leaks private information: this repo is public.
+- Don't nitpick formatting; Biome handles it.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
