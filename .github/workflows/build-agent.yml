@@ -20,10 +20,11 @@ permissions:
 
 env:
   # The Build Agent may not merge, close, or touch anything outside its branch,
-  # so `gh` is allowed only for the subcommands it needs.
+  # so `gh` is allowed only for the subcommands it needs. `node` adds no power beyond `pnpm`
+  # (which already runs scripts); it lets the agent run small calculations, e.g. contrast ratios.
   ALLOWED_TOOLS: >-
     Edit,MultiEdit,Write,Read,Glob,Grep,LS,WebFetch,
-    Bash(git:*),Bash(pnpm:*),Bash(curl:*),Bash(ls:*),Bash(mkdir:*),Bash(file:*),
+    Bash(git:*),Bash(pnpm:*),Bash(node:*),Bash(curl:*),Bash(ls:*),Bash(mkdir:*),Bash(file:*),
     Bash(gh issue view:*),Bash(gh issue comment:*),
     Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*)
   # The Fix Round may also read the triggering review's comments (exact command, see below).
