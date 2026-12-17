@@ -38,3 +38,12 @@ pnpm dev
 ```
 
 Before pushing: `pnpm lint && pnpm typecheck && pnpm build`.
+
+### In a dev container
+
+Nothing to install but Docker and VS Code (or nothing at all, with Codespaces).
+
+- **VS Code:** install the Dev Containers extension, open the repo, and run **Dev Containers: Reopen in Container**.
+- **Codespaces:** on GitHub, **Code → Codespaces → Create codespace**.
+
+The container comes with Node 24, pnpm (the version in `package.json`) and Claude Code, and runs `pnpm install` when it is created. `pnpm dev` is forwarded on port 3000. Claude Code needs a one-time sign-in: run `claude` in the container terminal. Host credentials are never mounted into the container.
