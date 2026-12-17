@@ -22,7 +22,7 @@ export type Project = {
   name: string;
   description: string;
   technologies: string;
-  image: {
+  image?: {
     src: string;
     alt: string;
     width: number;
@@ -63,47 +63,53 @@ export type Profile = {
     email: string;
     links: Link[];
   };
-  footer: string;
+  footer: {
+    before: string;
+    linkLabel: string;
+    href: string;
+    after: string;
+  };
 };
 
 export const profile: Profile = {
   name: "Hollin Ariyawansa",
   metadata: {
-    title: "Hollin Ariyawansa — Full-Stack Software Engineer",
+    title: "Hollin Ariyawansa — Full-stack engineer working with AI and agents",
     description:
-      "Full-stack software engineer in Melbourne building TypeScript products with React, Next.js, Node.js and PostgreSQL.",
+      "Hollin Ariyawansa is a full-stack engineer in Melbourne working with AI and agents.",
   },
   hero: {
-    heading: "Hi, I'm Hollin.",
-    title: "Full-Stack Software Engineer",
-    details: [
-      "Melbourne, AU",
-      "Full Australian work rights",
-      "Open to full-stack roles",
-    ],
+    heading: "Hollin Ariyawansa",
+    title: "A full-stack engineer working with AI and agents.",
+    details: ["Melbourne, AU"],
     email: "hi@hollin.dev",
     intro: [
-      "I build products end to end in TypeScript: React and Next.js on the front, Node.js and PostgreSQL behind it.",
-      "Most recently at SLT-Mobitel, I moved a legacy fuel-card platform to React and Spring Boot and led the rebuild of its point-of-sale terminal as an Android app, both deployed nationwide.",
-      "I work spec-first. Decisions get written down, tests come before features, and AI goes where it earns its place.",
+      "I build TypeScript products end to end, from React and Next.js to Node.js and PostgreSQL. I work spec-first and use AI where it helps.",
     ],
   },
   work: {
     heading: "Work",
     roles: [
       {
+        title: "Full Stack Developer (contract)",
+        company: "HG Intel",
+        dates: "Oct 2026 – present",
+        description:
+          "Lead a quality programme for a healthcare governance platform: built the regression suite, now reshaping a core feature's data model.",
+      },
+      {
         title: "Software Engineer",
         company: "SLT-Mobitel",
         dates: "2024 — 2026",
         description:
-          "Moved a legacy JSP fuel-card platform to React and Spring Boot, and led the rebuild of its Linux/C point-of-sale terminal as an Android app with NFC card reading, deployed to fuel stations nationwide.",
+          "Moved a fuel-card platform to React and Spring Boot. Led its terminal's rebuild as an NFC Android app, deployed nationwide.",
       },
       {
         title: "Software Engineer Intern",
         company: "Code94 Labs",
         dates: "2024",
         description:
-          "Built Next.js and NestJS data platforms for client products, including dashboards and automated reporting for a Dutch client.",
+          "Built Next.js and NestJS data platforms, including dashboards and automated reporting for a Dutch client.",
       },
     ],
     education: "BSc Computer Science, University of Peradeniya, 2024",
@@ -114,7 +120,7 @@ export const profile: Profile = {
       {
         name: "Freshcast",
         description:
-          "Sales tracking and demand forecasting for small retailers. Vendors log sales in plain language; a hybrid LLM and rule-based parser turns that into data, and a weighted model forecasts what to stock tomorrow.",
+          "Sales tracking and demand forecasting for small retailers. A hybrid LLM and rule-based parser turns plain-language sales into data; a weighted model forecasts stock.",
         technologies: "Next.js · PostgreSQL · Claude · AWS",
         image: {
           src: "/projects/freshcast.jpg",
@@ -128,9 +134,18 @@ export const profile: Profile = {
         ],
       },
       {
+        name: "This site",
+        description:
+          "Built by a software factory: agents write and review every change, and the Owner merges.",
+        technologies: "Next.js · TypeScript · Tailwind CSS",
+        links: [
+          { label: "Code", href: "https://github.com/Hollin-A/portfolio" },
+        ],
+      },
+      {
         name: "Yenesha Travels",
         description:
-          "Rebuilt a Sri Lankan travel agency's WordPress site on Next.js and Payload CMS so the owner manages tours, destinations and the gallery without a developer. The build is complete; launch is waiting on the client's content, so the demo shows placeholder copy.",
+          "Moved a Sri Lankan travel agency from WordPress to Next.js and Payload CMS, so the owner manages tours, destinations and the gallery without a developer.",
         technologies: "Next.js · Payload CMS · PostgreSQL · S3",
         image: {
           src: "/projects/yenesha-travels.jpg",
@@ -138,34 +153,12 @@ export const profile: Profile = {
           width: 2000,
           height: 1134,
         },
-        links: [{ label: "Live", href: "https://yenesha-travels.vercel.app" }],
-      },
-      {
-        name: "Self-Editing Site",
-        description:
-          "Visitors propose content changes; an AI agent moderates them, writes a patch and opens a real GitHub pull request that deploys in under two minutes. CI checks stop the agent from ever touching application code.",
-        technologies: "Next.js · Claude · Inngest · GitHub API",
-        image: {
-          src: "/projects/the-page-that-edits-itself.png",
-          alt: "Self-Editing Site interface where a visitor proposes a content change",
-          width: 2940,
-          height: 1596,
-        },
-        links: [
-          {
-            label: "Live",
-            href: "https://the-page-that-edits-itself.vercel.app/",
-          },
-          {
-            label: "Code",
-            href: "https://github.com/Hollin-A/the-page-that-edits-itself",
-          },
-        ],
+        links: [{ label: "Demo", href: "https://yenesha-travels.vercel.app" }],
       },
       {
         name: "Nimbus",
         description:
-          "Real-time weather alerts over WebSockets, scoped per city by coordinates so Melbourne AU and Melbourne FL never share a stream. Built test-first, with 289 tests and 9 architecture decision records.",
+          "Real-time weather alerts over WebSockets, scoped per city by coordinates so Melbourne AU and Melbourne FL never share a stream. Built test-first.",
         technologies: "React · Socket.IO · Express · PostgreSQL",
         image: {
           src: "/projects/nimbus.png",
@@ -211,5 +204,10 @@ export const profile: Profile = {
       { label: "Medium", href: "https://medium.com/@ariyawansahollin" },
     ],
   },
-  footer: "© 2026 Hollin Ariyawansa",
+  footer: {
+    before: "Built by a ",
+    linkLabel: "software factory",
+    href: "https://github.com/Hollin-A/portfolio",
+    after: ".",
+  },
 };
