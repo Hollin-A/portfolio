@@ -18,7 +18,9 @@ Review Agent (Codex): reviews the PR, comments only
 Owner: checks the Vercel preview and merges
 ```
 
-The vocabulary is in [GLOSSARY.md](GLOSSARY.md). The rules agents follow are in [AGENTS.md](AGENTS.md).
+The vocabulary is in [GLOSSARY.md](GLOSSARY.md). The rules agents follow are in [AGENTS.md](AGENTS.md), including the Owner-only paths that agents never touch.
+
+If the Build Agent finishes without opening a PR (it asked a question, or a tool was blocked), the Issue gets the `needs:owner` label and a comment saying why.
 
 | Part | Where it lives |
 | --- | --- |
