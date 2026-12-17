@@ -8,8 +8,17 @@ This repo is a public portfolio built by a Software Factory. Read `GLOSSARY.md` 
 - If the Issue is ambiguous or you would have to guess, stop and ask in an Issue comment instead.
 - One Issue, one branch (`agent/issue-<number>`), one Pull Request. The PR body must contain `Closes #<number>`.
 - Before opening or updating a PR, run `pnpm lint`, `pnpm typecheck` and `pnpm build`, and make them pass. Use `pnpm format` to fix formatting.
-- Never push to `main`, never merge, never change `.github/workflows/` unless the Issue explicitly asks for it.
-- Only the Owner merges.
+- Never push to `main` and never merge. Only the Owner merges.
+- If a tool is denied or you are blocked, say so in an Issue comment and stop. Don't work around it.
+
+## Owner-only paths
+
+Agents never edit these. The Owner changes them by hand, in their own PR.
+
+- `.github/workflows/`: the factory itself (the Claude GitHub App can't write here).
+- `.devcontainer/`: runs commands on the Owner's machine (Claude Code blocks writes here).
+
+An Issue that needs one of these paths is not an agent Issue.
 
 ## Stack
 

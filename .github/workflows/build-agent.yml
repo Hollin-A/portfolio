@@ -42,6 +42,9 @@ jobs:
       group: build-agent-issue-${{ github.event.issue.number }}
       cancel-in-progress: false
     steps:
+      - name: Record start time
+        id: start
+        run: echo "at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
@@ -75,11 +78,15 @@ jobs:
                a short summary, and how each "Done when" item is met.
             7. Comment the PR link on the Issue.
 
-            Never merge, never push to `main`, never edit `.github/workflows/`. Never mention @codex.
+            If a tool call is denied or you cannot finish for any other reason, comment on the Issue saying
+            what blocked you, then stop. Do not work around a denied tool.
+
+            Never merge, never push to `main`, never touch the Owner-only paths listed in AGENTS.md. Never mention @codex.
 
       # Codex only reviews when the Owner asks, so this step asks as the Owner.
       # The token is never given to Claude.
       - name: Request Codex review
+        id: review
         env:
           GH_TOKEN: ${{ secrets.OWNER_REVIEW_TOKEN }}
           REPO: ${{ github.repository }}
@@ -89,7 +96,25 @@ jobs:
           if [ -n "$pr" ]; then
             gh pr comment "$pr" -R "$REPO" --body "@codex review"
           else
-            echo "No open PR for $BRANCH (the agent may have asked a question instead); not requesting a review."
+            echo "No open PR for $BRANCH; not requesting a review."
+            echo "no_pr=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # No PR means the agent asked a question or got stuck. Either way the Owner is needed,
+      # and if the agent said nothing, say it for them so the run never ends silently.
+      - name: Hand over to the Owner
+        if: always() && (steps.review.outputs.no_pr == 'true' || failure())
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+          SINCE: ${{ steps.start.outputs.at }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue edit "$ISSUE" -R "$REPO" --add-label needs:owner
+          said=$(gh api "repos/$REPO/issues/$ISSUE/comments?since=$SINCE" --jq '[.[] | select(.user.login == "claude[bot]")] | length')
+          if [ "$said" = "0" ]; then
+            gh issue comment "$ISSUE" -R "$REPO" --body "The Build Agent finished without opening a PR or explaining why. Check the run: $RUN_URL"
           fi
 
   fix-round:
@@ -166,7 +191,7 @@ jobs:
             3. Commit and push to the same branch.
             4. Comment on the PR: what you fixed, what you declined and why.
 
-            Never merge, never push to `main`, never edit `.github/workflows/`. Never mention @codex.
+            Never merge, never push to `main`, never touch the Owner-only paths listed in AGENTS.md. Never mention @codex.
 
       # Ask Codex to review again, as the Owner, but only if this Fix Round pushed something.
       - if: steps.round.outputs.next != 'stop'
