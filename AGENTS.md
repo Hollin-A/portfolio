@@ -13,7 +13,7 @@ This repo is a public portfolio built by a Software Factory. Read `GLOSSARY.md` 
 
 ## Owner-only paths
 
-Agents never edit these. The Owner changes them by hand, in their own PR.
+The Build Agent never edits these. They change only in an Owner PR: opened from the Owner's account on a branch that does not start with `agent/`. The Owner may write these with Claude Code in their own session; the Owner reviews them before merging.
 
 - `.github/workflows/`: the factory itself (the Claude GitHub App can't write here).
 - `.devcontainer/`: runs commands on the Owner's machine (Claude Code blocks writes here).
@@ -27,6 +27,7 @@ Next.js (App Router), TypeScript, Tailwind CSS, Biome (lint + format), pnpm. Hos
 ## Code Review Rules
 
 - Check the change against the linked Issue's **Done when** criteria. Missing or extra scope is the most important finding.
+- Build Agent PRs come from `agent/` branches. Flag any change they make to an Owner-only path. Owner PRs (any other branch) may change Owner-only paths; an AI co-author trailer on them is expected.
 - Flag accessibility problems (missing alt text, colour contrast, keyboard navigation).
 - Flag anything that leaks private information: this repo is public.
 - Don't nitpick formatting; Biome handles it.
