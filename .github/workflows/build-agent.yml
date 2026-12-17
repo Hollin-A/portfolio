@@ -23,7 +23,7 @@ env:
   # so `gh` is allowed only for the subcommands it needs. `node` adds no power beyond `pnpm`
   # (which already runs scripts); it lets the agent run small calculations, e.g. contrast ratios.
   ALLOWED_TOOLS: >-
-    Edit,MultiEdit,Write,Read,Glob,Grep,LS,WebFetch,
+    Edit,MultiEdit,Write,Read,Glob,Grep,LS,WebFetch,Skill,
     Bash(git:*),Bash(pnpm:*),Bash(node:*),Bash(curl:*),Bash(ls:*),Bash(mkdir:*),Bash(file:*),
     Bash(gh issue view:*),Bash(gh issue comment:*),
     Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*)
@@ -74,9 +74,9 @@ jobs:
             2. Create the branch `agent/issue-${{ github.event.issue.number }}` from `main`.
             3. Implement exactly what the "Done when" section asks.
             4. Run `pnpm format`, then `pnpm lint`, `pnpm typecheck` and `pnpm build`. Fix failures until they pass.
-            5. Commit with a conventional commit message and push the branch.
-            6. Open a PR against `main` with `gh pr create`. The body must contain `Closes #${{ github.event.issue.number }}`,
-               a short summary, and how each "Done when" item is met.
+            5. Commit following "Commit messages" in AGENTS.md, and push the branch.
+            6. Open a PR against `main` with `gh pr create`, following "Pull requests" in AGENTS.md:
+               use the `pr` skill for the body, which starts with `Closes #${{ github.event.issue.number }}`.
             7. Comment the PR link on the Issue.
 
             If a tool call is denied or you cannot finish for any other reason, comment on the Issue saying
@@ -189,7 +189,7 @@ jobs:
 
             1. For each finding: fix it if it is valid and within the Issue's scope; otherwise explain why not.
             2. Run `pnpm format`, `pnpm lint`, `pnpm typecheck`, `pnpm build` until they pass.
-            3. Commit and push to the same branch.
+            3. Commit following "Commit messages" in AGENTS.md (name the finding), and push to the same branch.
             4. Comment on the PR: what you fixed, what you declined and why.
 
             Never merge, never push to `main`, never touch the Owner-only paths listed in AGENTS.md. Never mention @codex.

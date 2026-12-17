@@ -11,6 +11,32 @@ This repo is a public portfolio built by a Software Factory. Read `GLOSSARY.md` 
 - Never push to `main` and never merge. Only the Owner merges.
 - If a tool is denied or you are blocked, say so in an Issue comment and stop. Don't work around it.
 
+## Commit messages
+
+[Conventional Commits](https://www.conventionalcommits.org/), like the rest of `main`:
+
+```text
+docs: write the design brief
+
+The restyle and the content rewrite need one reference for type, colour,
+spacing and copy. Contrast ratios are computed with the WCAG formula,
+not estimated.
+
+Closes #8
+```
+
+- **Subject:** `type(scope): summary`. Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`. Scope is optional; use `factory` for the workflows and agent docs. Imperative, lowercase, no full stop, at most 72 characters.
+- **Body:** always. Wrapped at 72. Says why the change is needed and anything a reader can't see in the diff. Not a list of files.
+- **Footer:** `Closes #<number>` on the commit that completes an Issue. In a Fix Round, name the finding the commit addresses.
+
+## Pull requests
+
+- Write the body with the `pr` skill (`.claude/skills/pr/SKILL.md`): Summary, Evidence, Merge Danger.
+- The first line is `Closes #<number>`.
+- In Summary, after the visual, add a **Done when** table: each item from the Issue, and how the change meets it.
+- Evidence is real output from this run (commands and their results), never expected output.
+- The PR title is the commit subject.
+
 ## Owner-only paths
 
 The Build Agent never edits these. They change only in an Owner PR: opened from the Owner's account on a branch that does not start with `agent/`. The Owner may write these with Claude Code in their own session; the Owner reviews them before merging.
