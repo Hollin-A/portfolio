@@ -53,14 +53,16 @@ export default function Home() {
         <ul className="flex flex-col gap-10">
           {projects.items.map((project) => (
             <li key={project.name} className="flex flex-col gap-4">
-              <Image
-                src={project.image.src}
-                alt={project.image.alt}
-                width={project.image.width}
-                height={project.image.height}
-                sizes="(min-width: 672px) 624px, 100vw"
-                className="h-auto w-full"
-              />
+              {project.image && (
+                <Image
+                  src={project.image.src}
+                  alt={project.image.alt}
+                  width={project.image.width}
+                  height={project.image.height}
+                  sizes="(min-width: 672px) 624px, 100vw"
+                  className="h-auto w-full"
+                />
+              )}
               <h3 className="font-medium">{project.name}</h3>
               <p>{project.description}</p>
               <p className="text-sm">{project.technologies}</p>
@@ -130,7 +132,18 @@ export default function Home() {
         </ul>
       </section>
 
-      <footer className="text-sm">{profile.footer}</footer>
+      <footer className="text-sm">
+        {profile.footer.before}
+        <a
+          className="underline"
+          href={profile.footer.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {profile.footer.linkLabel}
+        </a>
+        {profile.footer.after}
+      </footer>
     </main>
   );
 }
