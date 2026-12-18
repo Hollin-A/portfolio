@@ -136,8 +136,8 @@ export const profile: Profile = {
       {
         name: "This site",
         description:
-          "Built by a software factory: agents write and review every change, and the Owner merges.",
-        technologies: "Next.js · TypeScript · Tailwind CSS",
+          "Built by a software factory: agents write and review every change, and I merge.",
+        technologies: "Next.js · Claude Code · Codex · GitHub Actions",
         links: [
           { label: "Code", href: "https://github.com/Hollin-A/portfolio" },
         ],
@@ -158,7 +158,7 @@ export const profile: Profile = {
       {
         name: "Nimbus",
         description:
-          "Real-time weather alerts over WebSockets, scoped per city by coordinates so Melbourne AU and Melbourne FL never share a stream. Built test-first.",
+          "Real-time weather alerts over WebSockets, scoped by coordinates so Melbourne AU and FL never share a stream. Test-first: 289 tests, 9 ADRs.",
         technologies: "React · Socket.IO · Express · PostgreSQL",
         image: {
           src: "/projects/nimbus.png",
