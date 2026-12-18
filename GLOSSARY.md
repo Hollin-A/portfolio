@@ -15,5 +15,8 @@ _Avoid_: reviewer bot, QA agent
 **Fix Round**: One pass in which the Build Agent responds to the Review Agent's comments on a Pull Request. A Pull Request gets at most two; after that it waits for the Owner.
 _Avoid_: iteration, retry
 
+**Change Request**: A "Request changes" review from the Owner on a Build Agent Pull Request. The Build Agent applies it as instructions. Not counted as a Fix Round and not capped.
+_Avoid_: Owner feedback round
+
 **Skeleton**: The minimal site and factory wiring built by hand before the factory runs. Everything after the Skeleton is built through Issues.
 _Avoid_: MVP, boilerplate
