@@ -15,7 +15,9 @@ Review Agent (Codex): reviews the PR, comments only
    │  if there are findings: Build Agent fixes them (max 2 Fix Rounds),
    │  then the PR is labelled `needs:owner`
    ▼
-Owner: checks the Vercel preview and merges
+Owner: checks the Vercel preview, then merges,
+   │  or submits "Request changes" (a Change Request):
+   │  Build Agent applies it, Codex reviews again
 ```
 
 The vocabulary is in [GLOSSARY.md](GLOSSARY.md). The rules agents follow are in [AGENTS.md](AGENTS.md), including the Owner-only paths that agents never touch.
