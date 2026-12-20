@@ -60,6 +60,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - uses: anthropics/claude-code-action@v1
+        id: claude
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           claude_args: >-
@@ -81,6 +82,10 @@ jobs:
             6. Open a PR against `main` with `gh pr create`, following "Pull requests" in AGENTS.md:
                use the `pr` skill for the body, which starts with `Closes #${{ github.event.issue.number }}`.
             7. Comment the PR link on the Issue.
+
+            Run one command per Bash call: no `$(...)`, pipes, `&&` or heredocs, because each part is checked
+            against the allowed tools on its own. Write long text (PR bodies, comments) to a file with the Write
+            tool, then pass it with `--body-file`.
 
             If a tool call is denied or you cannot finish for any other reason, comment on the Issue saying
             what blocked you, then stop. Do not work around a denied tool.
@@ -114,11 +119,23 @@ jobs:
           ISSUE: ${{ github.event.issue.number }}
           SINCE: ${{ steps.start.outputs.at }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          EXECUTION_FILE: ${{ steps.claude.outputs.execution_file }}
         run: |
           gh issue edit "$ISSUE" -R "$REPO" --add-label needs:owner
           said=$(gh api "repos/$REPO/issues/$ISSUE/comments?since=$SINCE" --jq '[.[] | select(.user.login == "claude[bot]")] | length')
           if [ "$said" = "0" ]; then
             gh issue comment "$ISSUE" -R "$REPO" --body "The Build Agent finished without opening a PR or explaining why. Check the run: $RUN_URL"
+          fi
+          # The agent's output is hidden, so name the tool calls that were refused.
+          denied=""
+          if [ -f "$EXECUTION_FILE" ]; then
+            denied=$(jq -r '[.[] | select(.type == "result") | .permission_denials[]?]
+              | .[] | "- `\(.tool_name)`: `\(.tool_input.command // .tool_input.file_path // "" | tostring | gsub("`"; "'"'"'") | .[0:200])`"' \
+              "$EXECUTION_FILE")
+          fi
+          if [ -n "$denied" ]; then
+            printf 'Tool calls refused in this run (%s):\n\n%s\n' "$RUN_URL" "$denied" > denied.md
+            gh issue comment "$ISSUE" -R "$REPO" --body-file denied.md
           fi
 
   fix-round:
@@ -177,6 +194,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - if: steps.round.outputs.next != 'stop'
+        id: claude
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -201,6 +219,9 @@ jobs:
             3. Commit following "Commit messages" in AGENTS.md (name what the commit addresses), and push to the same branch.
             4. Comment on the PR: what you changed, what you declined and why.
 
+            Run one command per Bash call: no `$(...)`, pipes, `&&` or heredocs. Write long text to a file with
+            the Write tool, then pass it with `--body-file`. If a tool call is denied, say so in the PR comment and stop.
+
             Never merge, never push to `main`, never touch the Owner-only paths listed in AGENTS.md. Never mention @codex.
 
       # Ask Codex to review again, as the Owner, but only if this round pushed something.
@@ -217,4 +238,23 @@ jobs:
             gh pr comment "$PR" -R "$REPO" --body "@codex review"
           else
             echo "No new commits in this Fix Round; not requesting a re-review."
+          fi
+
+      # The agent's output is hidden, so name any tool calls that were refused.
+      - if: always() && steps.round.outputs.next != 'stop'
+        name: Report refused tool calls
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          EXECUTION_FILE: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          [ -f "$EXECUTION_FILE" ] || exit 0
+          denied=$(jq -r '[.[] | select(.type == "result") | .permission_denials[]?]
+            | .[] | "- `\(.tool_name)`: `\(.tool_input.command // .tool_input.file_path // "" | tostring | gsub("`"; "'"'"'") | .[0:200])`"' \
+            "$EXECUTION_FILE")
+          if [ -n "$denied" ]; then
+            printf 'Tool calls refused in this run (%s):\n\n%s\n' "$RUN_URL" "$denied" > denied.md
+            gh pr comment "$PR" -R "$REPO" --body-file denied.md
           fi
