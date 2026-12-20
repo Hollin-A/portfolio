@@ -7,23 +7,9 @@ const { hero, work, projects, writing, contact } = profile;
 const headingClass = "mb-4 text-[1.125rem] leading-[1.4] font-semibold";
 const metaClass = "font-mono text-[0.875rem] leading-[1.5] text-muted";
 
-// The accent shows at rest on the word "present" only.
-function Dates({ value }: { value: string }) {
-  return value.split(/(present)/).map((part, index) =>
-    part === "present" ? (
-      // biome-ignore lint/suspicious/noArrayIndexKey: static split of a constant string
-      <span key={index} className="text-accent">
-        {part}
-      </span>
-    ) : (
-      part
-    ),
-  );
-}
-
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-[40rem] flex-col gap-12 px-6 py-16">
+    <main className="mx-auto flex w-full max-w-3xl flex-col gap-12 px-6 py-16">
       <div className="flex justify-end">
         <ThemeToggle />
       </div>
@@ -58,9 +44,7 @@ export default function Home() {
               <h3 className="font-medium">
                 {role.title}, {role.company}
               </h3>
-              <p className={metaClass}>
-                <Dates value={role.dates} />
-              </p>
+              <p className={metaClass}>{role.dates}</p>
               <p className="mt-1">{role.description}</p>
             </li>
           ))}
@@ -73,51 +57,45 @@ export default function Home() {
           {projects.heading}
         </h2>
         <ul className="flex flex-col gap-6">
-          {projects.items.map((project) => {
-            const [primary, ...otherLinks] = project.links;
-            return (
-              <li key={project.name} className="flex gap-4">
-                {project.image && (
-                  <Image
-                    src={project.image.src}
-                    alt={project.image.alt}
-                    width={project.image.width}
-                    height={project.image.height}
-                    sizes="4rem"
-                    className="size-16 shrink-0 rounded-[4px] border border-border object-cover"
-                  />
-                )}
-                <div className="min-w-0">
-                  <h3 className="font-medium">
-                    <a
-                      href={primary.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {project.name}
-                    </a>
-                  </h3>
-                  <p className={metaClass}>{project.technologies}</p>
-                  <p className="mt-1">{project.description}</p>
-                  {otherLinks.length > 0 && (
-                    <ul className={`mt-1 flex gap-4 ${metaClass}`}>
-                      {otherLinks.map((link) => (
-                        <li key={link.label}>
-                          <a
-                            href={link.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            {link.label}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+          {projects.items.map((project) => (
+            <li
+              key={project.name}
+              className="flex flex-col gap-4 sm:flex-row sm:gap-6"
+            >
+              {project.image && (
+                <Image
+                  src={project.image.src}
+                  alt={project.image.alt}
+                  width={project.image.width}
+                  height={project.image.height}
+                  sizes="(min-width: 640px) 240px, 100vw"
+                  className="aspect-video w-full rounded-lg border border-border object-cover object-left-top sm:w-60 sm:shrink-0"
+                />
+              )}
+              <div className="min-w-0 flex-1">
+                <h3 className="font-medium">{project.name}</h3>
+                <p className="mt-1">{project.description}</p>
+                <div
+                  className={`mt-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 ${metaClass}`}
+                >
+                  <p>{project.technologies}</p>
+                  <ul className="flex flex-wrap gap-x-4">
+                    {project.links.map((link) => (
+                      <li key={link.label}>
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </li>
-            );
-          })}
+              </div>
+            </li>
+          ))}
         </ul>
       </section>
 

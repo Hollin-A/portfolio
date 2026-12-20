@@ -52,21 +52,24 @@ Border is decorative (1.48 light, 1.57 dark against background) and never carrie
 
 ## Layout and spacing
 
-- A single left-aligned column. Max width 40rem (640px), with 1.5rem side padding on small screens.
+- A single left-aligned column. Max width 48rem (768px), with 1.5rem side padding.
 - Spacing scale (rem): 0.25, 0.5, 1, 1.5, 2, 3, 4. Use only these.
 - Space between sections: 3rem. Between entries in a section: 1.5rem. Between a heading and its content: 1rem.
 - Page top and bottom padding: 4rem.
 
 ## Elements
 
-- **Accent at rest:** the accent colour also shows at rest in exactly two places: the positioning line under the name (`hero.title`) and the word "present" in the current role's dates. Link hover and focus use it as described below.
+- **Accent at rest:** the accent colour also shows at rest in exactly one place: the positioning line under the name (`hero.title`). Link hover and focus use it as described below. The word "present" in work dates is not accent coloured.
 - **Section heading:** Geist 1.125rem, weight 600, text colour. No underline, no rule, no accent.
 - **Link:**
   - Rest: text colour, 1px underline in the muted colour, offset 0.2em.
   - Hover: text and underline switch to the accent colour.
   - Focus (keyboard): 2px accent outline, 2px offset. Never removed.
-- **Work role entry:** role and company in Geist weight 500; dates in Geist Mono, muted, on the line below; one short description in body text.
-- **Project entry:** a small thumbnail (4rem square, 4px radius, 1px border) beside the text, never full width. Name as a link, technologies in Geist Mono muted, one short description. Thumbnails get meaningful alt text, or empty alt if purely decorative.
+- **Work role entry:** role and company in Geist weight 500; dates in Geist Mono, muted, on the line below; one short description in body text. Date ranges use an en dash with spaces everywhere: "2024 – 2026", "Oct 2026 – present".
+- **Project entry:**
+  - Image: from 640px up, 240px wide, 16:9, to the left of the text with a 1.5rem gap. Below 640px, full width above the text. Both: 8px radius, 1px border in the border colour, `object-cover` anchored top left. A project without an image (this site) has its text take the full width. Images get meaningful alt text, or empty alt if purely decorative.
+  - Text: the name is plain text (Geist weight 500), not a link. Then one short description.
+  - Links row, under the description: technologies in Geist Mono muted on the left; every link in `links` (Live, Demo, Code) on the right as labelled text links. Below 640px the row wraps.
 - **Footer line:** one line of muted Geist Mono text saying the site is built by a software factory, with "software factory" linking to this repo (https://github.com/Hollin-A/portfolio).
 
 ## Theme toggle
@@ -75,7 +78,12 @@ Border is decorative (1.48 light, 1.57 dark against background) and never carrie
 - The first visit follows the system setting (`prefers-color-scheme`). The visitor's choice is stored in `localStorage` and wins on later visits.
 - No flash of the wrong theme on load: set the theme on `<html>` from a small inline script in `<head>` before first paint.
 - A real `<button>`, keyboard accessible, with an accessible label that names the action (for example "Switch to dark theme") and updates with the state. Visible focus ring as for links.
+- Icon only, no text label. 2rem square hit area. Shows a moon in light mode and a sun in dark mode: 1rem inline SVGs in the muted colour, text colour on hover.
 - Placed top right of the column. Not accent coloured.
+
+## Icon
+
+`src/app/icon.svg` is the site icon; there is no `favicon.ico`. A 32×32 viewBox, a rounded square (radius 7) filled `#0a0a0a`, a lowercase monospace *h* in `#ededed` followed by an underscore cursor in `#4ade80`. Drawn as paths, not text, because the browser does not load the site's fonts for the icon. Readable at 16px. Not shown on the page.
 
 ## Motion
 
@@ -93,6 +101,6 @@ None. No transitions, no animation, no scroll effects. Hover and focus states ch
 
 - Gradients.
 - Large hero images.
-- Full-width project images.
+- Project images wider than 240px on screens 640px and up.
 - Decorative animation.
 - Accent colour used more than about once per section.
