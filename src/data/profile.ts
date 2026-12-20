@@ -100,7 +100,7 @@ export const profile: Profile = {
       {
         title: "Software Engineer",
         company: "SLT-Mobitel",
-        dates: "2024 — 2026",
+        dates: "2024 – 2026",
         description:
           "Moved a fuel-card platform to React and Spring Boot. Led its terminal's rebuild as an NFC Android app, deployed nationwide.",
       },
