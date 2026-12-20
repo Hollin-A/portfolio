@@ -60,7 +60,7 @@ export default function Home() {
           {projects.items.map((project) => (
             <li
               key={project.name}
-              className="flex flex-col gap-4 sm:flex-row sm:gap-6"
+              className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6"
             >
               {project.image && (
                 <Image
