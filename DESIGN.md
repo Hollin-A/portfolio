@@ -59,6 +59,7 @@ Border is decorative (1.48 light, 1.57 dark against background) and never carrie
 
 ## Elements
 
+- **Accent at rest:** the accent colour also shows at rest in exactly two places: the positioning line under the name (`hero.title`) and the word "present" in the current role's dates. Link hover and focus use it as described below.
 - **Section heading:** Geist 1.125rem, weight 600, text colour. No underline, no rule, no accent.
 - **Link:**
   - Rest: text colour, 1px underline in the muted colour, offset 0.2em.
