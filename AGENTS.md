@@ -7,7 +7,8 @@ This repo is a public portfolio built by a Software Factory. Read `GLOSSARY.md` 
 - The Issue's **Done when** section is the spec. Build exactly that: no extra features, no drive-by refactors.
 - If the Issue is ambiguous or you would have to guess, stop and ask in an Issue comment instead.
 - One Issue, one branch (`agent/issue-<number>`), one Pull Request. The PR body must contain `Closes #<number>`.
-- Before opening or updating a PR, run `pnpm lint`, `pnpm typecheck` and `pnpm build`, and make them pass. Use `pnpm format` to fix formatting.
+- Before opening or updating a PR, run `pnpm lint`, `pnpm typecheck`, `pnpm build` and `pnpm test:e2e`, and make them pass. Use `pnpm format` to fix formatting.
+- For visual changes, also run `pnpm screenshots`, look at each PNG in `screenshots/`, and describe what each shows in the PR's Evidence.
 - Never push to `main` and never merge. Only the Owner merges.
 - If a tool is denied or you are blocked, say so in an Issue comment and stop. Don't work around it.
 
