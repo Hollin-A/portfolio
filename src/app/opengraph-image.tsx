@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { profile } from "@/data/profile";
 
@@ -11,7 +13,15 @@ const text = "#ededed";
 const muted = "#a3a3a3";
 const accent = "#4ade80";
 
-export default function Image() {
+export default async function Image() {
+  // Read from the installed `geist` package; no network fetch at build time.
+  const fontDir = join(process.cwd(), "node_modules/geist/dist/fonts");
+  const [geistMono, geistRegular, geistSemiBold] = await Promise.all([
+    readFile(join(fontDir, "geist-mono/GeistMono-Regular.ttf")),
+    readFile(join(fontDir, "geist-sans/Geist-Regular.ttf")),
+    readFile(join(fontDir, "geist-sans/Geist-SemiBold.ttf")),
+  ]);
+
   return new ImageResponse(
     <div
       style={{
@@ -21,6 +31,7 @@ export default function Image() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 96,
+        fontFamily: "Geist",
         background,
         color: text,
       }}
@@ -56,10 +67,22 @@ export default function Image() {
           {profile.hero.title}
         </div>
       </div>
-      <div style={{ fontFamily: "monospace", fontSize: 32, color: muted }}>
+      <div style={{ fontFamily: "Geist Mono", fontSize: 32, color: muted }}>
         hollin.dev
       </div>
     </div>,
-    size,
+    {
+      ...size,
+      fonts: [
+        { name: "Geist", data: geistRegular, style: "normal", weight: 400 },
+        { name: "Geist", data: geistSemiBold, style: "normal", weight: 600 },
+        {
+          name: "Geist Mono",
+          data: geistMono,
+          style: "normal",
+          weight: 400,
+        },
+      ],
+    },
   );
 }
