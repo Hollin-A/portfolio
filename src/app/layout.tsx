@@ -14,8 +14,23 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://hollin.dev"),
   title: profile.metadata.title,
   description: profile.metadata.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: profile.name,
+    title: profile.metadata.title,
+    description: profile.metadata.description,
+    locale: "en_AU",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: profile.metadata.title,
+    description: profile.metadata.description,
+  },
 };
 
 // Runs before first paint: stored choice wins, else the system setting.

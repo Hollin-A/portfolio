@@ -1,3 +1,4 @@
+import { mkdir, writeFile } from "node:fs/promises";
 import { test } from "@playwright/test";
 
 const sizes = [
@@ -5,6 +6,12 @@ const sizes = [
   { name: "phone", width: 375, height: 800 },
 ] as const;
 const themes = ["light", "dark"] as const;
+
+test("og", async ({ request }) => {
+  const response = await request.get("/opengraph-image");
+  await mkdir("screenshots", { recursive: true });
+  await writeFile("screenshots/og.png", await response.body());
+});
 
 for (const size of sizes) {
   for (const theme of themes) {
