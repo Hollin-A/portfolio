@@ -130,6 +130,32 @@ test("links have hrefs and labels; images have alt text", async ({ page }) => {
   }
 });
 
+test("robots.txt and sitemap.xml are served", async ({ request }) => {
+  for (const path of ["/robots.txt", "/sitemap.xml"]) {
+    const response = await request.get(path);
+    expect(response.status(), path).toBe(200);
+  }
+});
+
+test("share image is a PNG", async ({ request }) => {
+  const response = await request.get("/opengraph-image");
+  expect(response.status()).toBe(200);
+  expect(response.headers()["content-type"]).toContain("image/png");
+});
+
+test("page has share meta tags with an absolute og:image", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+    "content",
+    "summary_large_image",
+  );
+  const ogImage = page.locator('meta[property="og:image"]');
+  await expect(ogImage).toHaveAttribute(
+    "content",
+    /^https:\/\/hollin\.dev\/.+/,
+  );
+});
+
 test("icon is served", async ({ request }) => {
   const response = await request.get("/icon.svg");
   expect(response.status()).toBe(200);
