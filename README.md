@@ -26,7 +26,7 @@ If the Build Agent finishes without opening a PR (it asked a question, or a tool
 
 | Part | Where it lives |
 | --- | --- |
-| CI (`lint`, `typecheck`, `build`) | `.github/workflows/ci.yml` |
+| CI (`lint`, `typecheck`, `build`, Playwright smoke tests; screenshots uploaded as an artifact) | `.github/workflows/ci.yml` |
 | Build Agent | `.github/workflows/build-agent.yml` ([claude-code-action](https://github.com/anthropics/claude-code-action)) |
 | Review Agent | Codex code review, configured at chatgpt.com/codex, **not in this repo**. Its review guidelines are in `AGENTS.md`. Codex ignores PRs and comments from bots, so the Build Agent workflow asks for each review by commenting `@codex review` with the Owner's token (`OWNER_REVIEW_TOKEN`), which Claude never sees. |
 | Preview deploys | Vercel Git integration |
