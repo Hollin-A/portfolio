@@ -22,7 +22,7 @@ Owner: checks the Vercel preview, then merges,
 
 The vocabulary is in [GLOSSARY.md](GLOSSARY.md). The rules agents follow are in [AGENTS.md](AGENTS.md), including the Owner-only paths that agents never touch.
 
-If the Build Agent finishes without opening a PR (it asked a question, or a tool was blocked), the Issue gets the `needs:owner` label and a comment saying why.
+If the Build Agent finishes without opening a PR (it asked a question, or a tool was blocked), the Issue gets the `needs:owner` label and a comment saying why. To run it again, answer or fix the cause and add `agent:build` again: each run removes `agent:build` and `needs:owner` when it starts. Each run's summary page shows its turns, time, cost and refused tool calls.
 
 | Part | Where it lives |
 | --- | --- |
